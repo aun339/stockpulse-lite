@@ -26,9 +26,8 @@ The assistant routes supported totals and top-revenue questions to SQL. Use filt
 
 ## Hosting checklist
 
-1. Connect an instructor-approved repository containing the tracked files to Render. Use render.yaml or create a Docker web service rooted at backend, Free plan, health check /health. Set FRONTEND_URL to the exact allowed frontend origin without a trailing slash. Comma-separated origins are supported.
-2. Import frontend on Vercel using Vite. Set VITE_API_URL to the HTTPS Render origin without a trailing slash, build with npm run build and publish dist. Update Render's FRONTEND_URL with the actual Vercel origin and restart. Redeploy the frontend whenever its API URL changes.
-3. For an Amplify Hosting fallback use frontend as app root, npm ci, npm run build and dist as artifacts. Set the same API variable and add the Amplify origin on Render. Check billing before enabling services.
-4. Verify /health, /docs, filtered totals, CSV, forecast and assistant after deployment. Allow for cold starts. The demo has no authentication. Serve only data suitable for public access.
+1. Connect the repository to Railway from the root on main. The root Dockerfile packages FastAPI and the compressed snapshot. Railway supplies PORT and checks /health. Generate a public domain in the service networking settings. Review account credit limits before deployment.
+2. Import frontend on Vercel using Vite. Set VITE_API_URL to the HTTPS Railway origin without a trailing slash, build with npm run build and publish dist. Set Railway's FRONTEND_URL to the exact Vercel origin without a trailing slash. Redeploy the frontend whenever its API URL changes.
+3. Verify /health, /docs, filtered totals, CSV, forecast and assistant after deployment. Allow for cold starts. The demo has no authentication. Serve only data suitable for public access.
 
 Deployment status is local only. No hosted URL has been verified. Docker configuration is included but was not run on the development machine.
