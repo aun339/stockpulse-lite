@@ -20,6 +20,12 @@ The cakestand sold 26,478 units. Compare its monthly sales with available suppli
 
 Codes 85070, 84962 and 84967A each sold three units. The watchlist flags one to five units over the chosen interval. Check launch dates, discontinued ranges and availability before discounting. Products with no sale in the interval are outside this list.
 
+## Seasonal demand and unusual invoices
+
+Paper Chain Kit 50’s Christmas (22086) rose from 1,214 units in September to 7,235 in November 2010. The same months in 2011 rose from 2,103 to 7,898. Review lead times before September. The pattern is consistent with holiday demand, but sales alone cannot reveal lost sales or available stock. See the [seasonal comparison and correlation heatmap](seasonality.png).
+
+Average gross order value was £510.92. The median was £302.22 and the 90th percentile was £929.40. Large invoices skew the mean upward. On 9 December 2011, invoice 581483 recorded 80,995 units of 23843 for £168,469.60. C581484 reversed the entire amount that day. Likewise, invoice 541431 and C541433 offset £77,183.60 for code 23166 on 18 January 2011. Both pairs illustrate why gross units can exaggerate apparent demand. For the leading cakestand, £16,545.30 of credits reduced £330,590.32 gross to £314,045.02 net.
+
 ## Cleaning decisions
 
 The input contained 1,067,371 invoice lines, including 243,007 missing customer IDs and 4,382 absent descriptions. Remove 34,335 exact duplicates, acknowledging that legitimate repeated lines may be lost. Exclude another 6,020 malformed, zero-quantity, nonpositive-price or inconsistent cancellation lines. Retain 1,027,016 lines. Keep negative quantities as credits once, including C invoices. Compute line values in pennies by rounding quantity times unit price. Use the most recent known description per code. Keep anonymous sales in totals and exclude them from buyer counts. Extreme valid values remain because there is no documented correction. See [the 12 plots](analysis.png).
