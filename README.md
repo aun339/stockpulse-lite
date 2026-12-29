@@ -22,7 +22,19 @@ Run `python -m unittest -v` from backend. For a browser test, stop both servers,
 
 Data by Daqing Chen, [Online Retail II](https://doi.org/10.24432/C5CG6D), UCI, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via [Kaggle](https://www.kaggle.com/datasets/mashlyn/online-retail-ii-uci). The snapshot is a cleaned and transformed derivative containing historical invoice and customer codes. Keep the original CSV outside Git. With the server stopped, copy online_retail_II.csv to backend/data/raw.csv and run `python prepare.py` in backend. This recreates the database, estimates, results.json, holdout predictions and 12 charts. Restart the server to clear caches.
 
-The assistant routes supported totals and top-revenue questions to SQL. Use filters or a complete quarter like Q3 2011. It cannot interpret arbitrary questions. For guidance, assistant.py contains short original reference notes, including a paraphrase of [Shopify's purchase frequency definition](https://www.shopify.com/ae/blog/basic-ecommerce-metrics) and UCI field notes. LangChain composes retrieval and extractive answers. FAISS uses normalized hashed keyword vectors over topic aliases. This is a limited lexical retriever without a neural model, external LLM or API key. Test new aliases against unrelated questions before expanding coverage.
+### Reproduce the notebook
+
+Open [StockPulse.ipynb](StockPulse.ipynb) in Jupyter from the repository root with the analysis environment. Run all cells to check the cleaned data, inspect 12 EDA panels, create the seasonal comparison and correlation heatmap, and verify the model metrics when reports/holdout.csv is present. The ZIP includes that file. Git users can regenerate it with prepare.py. The [requirements checklist](reports/CHECKLIST.md) maps each deliverable to evidence.
+
+### How the assistant answers
+
+FastAPI routes supported sales requests to SQLite. The quarter-to-date question uses the selected end date. For example, the default filter yields 1 October through 9 December 2011. “Last month” means November 2011 for that same end date. Use a full quarter such as Q3 2011 or date filters for historical comparisons. The API supports gross and net product rankings, units, markets, repeat buyers, order values and totals. It cannot interpret arbitrary combinations of conditions.
+
+For guidance, [retail.md](backend/knowledge/retail.md) contains original summaries of inventory, pricing, KPI and project references, split at headings into ten passages. [Model2Vec](https://huggingface.co/minishlab/potion-base-8M) embeds each passage and question locally. FAISS ranks cosine similarity. Topic overlap helps break ties, and low-scoring requests receive a no-match response. LangChain composes retrieval and extractive answers. The interface cites the source and links to external references where available. No hosted language model or paid key is needed. The [model notice](backend/knowledge/NOTICE.md) records the version. Use export_embeddings.py with model2vec 0.13.0 only to rebuild the included vectors. Restart the API after changing reference material.
+
+### Architecture and configuration
+
+React and Recharts → FastAPI → read-only SQLite snapshot, precomputed scikit-learn estimates and FAISS index. The product history API at /history?code=22086 fills zero months, scoped by date and market. Product CSV files include credits and net sales for merchandise with positive sales. Credits for products without positive sales remain in dashboard totals. See .env.example for the separate frontend and backend variables. Production data are historical. Nothing here forecasts modern sales.
 
 ## Hosting checklist
 

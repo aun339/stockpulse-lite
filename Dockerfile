@@ -6,4 +6,5 @@ COPY backend/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY backend/main.py backend/assistant.py ./
 COPY backend/data/results.json backend/data/retail.db.gz ./data/
+COPY backend/knowledge ./knowledge
 CMD ["sh","-c","exec uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000}"]
