@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.venv/
+__pycache__/
+*.db
+raw.csv
+reports/holdout.csv
+*.pdf
+
