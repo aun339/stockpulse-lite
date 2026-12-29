@@ -26,3 +26,14 @@ jobs:
         run: |
           npm ci
           npm run build
+
+      - name: Exercise Docker Compose and Railway image
+        run: |
+          docker compose up --build -d
+          curl --retry 15 --retry-all-errors --retry-delay 2 --fail http://localhost:8000/health
+          curl --fail http://localhost:5173/ | grep StockPulse
+          docker compose down
+          docker build -t stockpulse .
+          docker run -d --name api -p 8123:8123 -e PORT=8123 stockpulse
+          curl --retry 15 --retry-all-errors --retry-delay 2 --fail http://localhost:8123/health
+          curl --fail http://localhost:8123/summary | grep 40077
