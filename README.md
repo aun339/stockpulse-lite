@@ -30,4 +30,8 @@ The assistant routes supported totals and top-revenue questions to SQL. Use filt
 2. Import frontend on Vercel using Vite. Set VITE_API_URL to the HTTPS Railway origin without a trailing slash, build with npm run build and publish dist. Set Railway's FRONTEND_URL to the exact Vercel origin without a trailing slash. Redeploy the frontend whenever its API URL changes.
 3. Verify /health, /docs, filtered totals, CSV, forecast and assistant after deployment. Allow for cold starts. The demo has no authentication. Serve only data suitable for public access.
 
-Deployment status is local only. No hosted URL has been verified. Docker configuration is included but was not run on the development machine.
+## Live application
+
+[Open StockPulse Lite](https://stockpulse-lite-nu.vercel.app) · [FastAPI documentation](https://stockpulse-lite-api-production.up.railway.app/docs) · [API health](https://stockpulse-lite-api-production.up.railway.app/health)
+
+The Vercel production site connects to Railway. The hosted overview returned 40,077 orders and £19,013,836.25 net sales. Product rankings, transaction rows, a forecast and both assistant routes were verified in the browser. Initial overview and transaction queries can take several seconds because the database contains over a million lines. Railway was deployed on trial credits. Check the workspace balance before a demonstration. Docker Compose has not been tested locally.
