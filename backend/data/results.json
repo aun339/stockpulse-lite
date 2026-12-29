@@ -1,0 +1,47 @@
+{
+  "rows": 1067371,
+  "missing": {
+    "Invoice": 0,
+    "StockCode": 0,
+    "Description": 4382,
+    "Quantity": 0,
+    "InvoiceDate": 0,
+    "Price": 0,
+    "Customer ID": 243007,
+    "Country": 0
+  },
+  "duplicates": 34335,
+  "cancelled": 19104,
+  "negative": 22496,
+  "nonpositive_price": 6019,
+  "kept": 1027016,
+  "excluded_after_dedup": 6020,
+  "start": "2009-12-01",
+  "end": "2011-12-09",
+  "gross": 20476260.43,
+  "credits": 1462424.18,
+  "net": 19013836.25,
+  "orders": 40077,
+  "anonymous_lines": 228488,
+  "linear": {
+    "MAE": 136.53475687791936,
+    "RMSE": 555.4194641948759,
+    "R2": 0.527681662165917
+  },
+  "baseline": {
+    "MAE": 110.8687834837416,
+    "RMSE": 572.0087968281234,
+    "R2": 0.4990457877303581
+  },
+  "train": 60296,
+  "test": 27924,
+  "top": {
+    "M": 339226.24,
+    "22423": 330590.32,
+    "DOT": 309854.11,
+    "85123A": 257724.71,
+    "85099B": 180569.34
+  },
+  "uk_share": 0.8502624861369767,
+  "peak": "2011-11"
+}
