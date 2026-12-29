@@ -84,6 +84,15 @@ def summary(f=Depends(filters)):
 @app.get('/ask')
 def ask(q:str=Query(min_length=2,max_length=350),f=Depends(filters)):
     t=q.lower()
+    quarter=re.search(r'\bq([1-4])\s*(2010|2011)\b',t)
+    if quarter:
+        import calendar
+        last=int(quarter[1])*3
+        year=int(quarter[2])
+        f=(str(date(year,last-2,1)),str(date(year,last,calendar.monthrange(year,last)[1])),f[2])
+        if f[1]>stats['end']:
+            return dict(answer='This quarter is incomplete. Choose a date range ending by 9 December 2011.',source='Dataset coverage')
+        t=t.replace(quarter[0],'')
     if re.search(r'\b(19|20)\d\d\b|last month|this quarter|last year|yesterday|today|\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w*\b',t):
         return dict(answer='Choose the dates and market in the filters, then ask without dates. The archive ends on 9 December 2011.',source='Dataset coverage')
     if re.search('top|highest|most|best.sell|leading|how many|how much|total|our revenue',t):

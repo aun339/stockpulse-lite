@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: stockpulse-lite-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: FRONTEND_URL
+        sync: false
